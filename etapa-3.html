@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Etapa 3 · Concentración · Konvexidad</title>
+<meta name="claude:search" content="Ficha de una página con puerta de código. Cuatro pasos: listar lo que se tiene con su valor y qué lo haría caer, agrupar lo que cae por el mismo motivo, contar las apuestas reales y ver el peso del grupo que contiene la cartera. Termina con una frase compartible y un botón para guardar la ficha en PDF. Estilo sobrio, fondo crema y tipografía con serifa.">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fbf9f4; --ink:#111; --grey:#6b665d; --line:#cfc8bb;
+  --ok:#2f4a3a; --over:#8a2b1f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+.brand{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.stage{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-top:22px}
+h1{font-weight:400;font-size:38px;line-height:1.1;margin:6px 0 8px;letter-spacing:-.01em}
+.lead{color:var(--ink);font-size:19px;margin:0 0 6px}
+.meta{font-family:var(--sans);font-size:12px;color:var(--grey);margin:0 0 6px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+label.f{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--grey);margin:0 0 6px}
+input[type=text],input[type=password]{
+  width:100%;font:inherit;font-family:var(--sans);font-size:16px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:2px;padding:11px 12px;outline:none}
+input:focus,select:focus{border-color:var(--ink)}
+select{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:11px 12px;outline:none}
+button{font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--bg);background:var(--ink);
+  border:1px solid var(--ink);border-radius:2px;padding:11px 18px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost:hover{border-color:var(--ink)}
+button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.link{background:none;border:0;color:var(--grey);padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
+.gate{padding-top:10vh}
+.gate .row{display:flex;gap:10px;margin-top:6px}
+.gate .row input{flex:1}
+.err{color:var(--over);font-family:var(--sans);font-size:13px;min-height:20px;margin-top:10px}
+.hint{font-family:var(--sans);font-size:12px;color:var(--grey);margin-top:14px}
+.step{border-top:1px solid var(--line);padding:20px 0 6px;margin-top:20px}
+.step .n{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.step .q{font-size:19px;margin:4px 0 12px}
+.u{position:relative}
+.u span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:14px;color:var(--grey);pointer-events:none}
+.u input{padding-right:34px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small{font-family:var(--sans);font-size:12px;color:var(--grey);margin:10px 0 0}
+.res{font-size:26px;margin:2px 0 8px;letter-spacing:-.01em}
+.res.dim{color:var(--grey);font-size:19px}
+.yn{display:flex;gap:10px}
+.yn button{min-width:84px}
+.tools{display:flex;gap:16px;align-items:center;margin:16px 0 0;flex-wrap:wrap}
+.card{border:1px solid var(--ink);background:var(--card);padding:26px 22px;text-align:left}
+.card .k{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.card .big{font-size:52px;line-height:1.05;margin:10px 0 6px;letter-spacing:-.02em}
+.card .sub{font-size:16px;color:var(--grey);margin:0}
+.card .foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.line{font-size:22px;line-height:1.35;margin:22px 0 4px}
+.status{font-size:18px;margin:14px 0 4px}
+.status.ok{color:var(--ok)} .status.over{color:var(--over)}
+.note{font-size:16px;color:var(--grey);margin:6px 0}
+h2{font-weight:400;font-size:22px;margin:0 0 4px}
+.hrow{border:1px solid var(--line);background:var(--card);padding:14px;margin-bottom:10px;position:relative}
+.hrow .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hrow .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--grey);font-size:20px;line-height:1;padding:4px 8px;cursor:pointer}
+table.t{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:13px;margin:10px 0}
+table.t th{font-weight:400;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:center;padding:6px 2px;border-bottom:1px solid var(--ink)}
+table.t td{text-align:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+table.t td.hl,table.t th.hl{background:var(--card);font-weight:600}
+details.how{border:1px solid var(--line);background:var(--card);padding:14px 16px;margin:18px 0 0}
+details.how summary{cursor:pointer;font-family:var(--sans);font-size:14px;letter-spacing:.02em}
+details.how ol{padding-left:20px;margin:14px 0 0}
+details.how li{margin:0 0 12px;font-size:16px}
+details.how b{font-weight:600}
+details.how .tip{font-family:var(--sans);font-size:13px;color:var(--grey);border-top:1px solid var(--line);margin-top:14px;padding-top:12px;line-height:1.55}
+details.how .tip p{margin:0 0 8px}
+.disc{font-family:var(--sans);font-size:12px;color:var(--grey);line-height:1.55}
+.empty{color:var(--grey);font-size:17px;border:1px dashed var(--line);padding:22px;text-align:center}
+.hidden{display:none!important}
+#sheet{display:none}
+@media print{
+  @page{size:A4;margin:18mm}
+  html,body{background:#fff!important}
+  body{color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #gate,#app{display:none!important}
+  #sheet{display:block!important}
+  .wrap{max-width:none;padding:0}
+  #sheet .brand{font-size:10px}
+  #sheet h1{font-size:32px;margin:4px 0 2px}
+  #sheet .date{font-family:var(--sans);font-size:12px;color:#6b665d;margin:0 0 6px}
+  #sheet .what{font-size:15px;margin:0 0 16px}
+  #sheet table.p{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14px}
+  #sheet table.p th{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b665d;text-align:left;font-weight:400;padding:6px 0;border-bottom:1px solid #111}
+  #sheet table.p th:last-child,#sheet table.p td:last-child{text-align:right}
+  #sheet table.p td{padding:8px 0;border-bottom:1px solid #cfc8bb}
+  #sheet table.h th,#sheet table.h td{text-align:left}
+  #sheet table.h th:last-child,#sheet table.h td:last-child{text-align:left}
+  #sheet h3{font-weight:400;font-size:16px;margin:18px 0 0}
+  #sheet .line{font-size:20px;margin:22px 0 6px}
+  #sheet .disc{font-size:10px;margin-top:22px}
+  #sheet .foot{margin-top:16px;padding-top:10px;border-top:1px solid #cfc8bb;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6b665d}
+  #sheet table.t{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="gate" class="gate">
+  <div class="brand">Konvexidad · Suelo · Edición 1</div>
+  <h1>Concentración</h1>
+  <p class="lead" style="color:var(--grey)">Ficha de la edición, solo para suscriptores.</p>
+  <label class="f" for="code" style="margin-top:22px">CÓDIGO DE LA EDICIÓN</label>
+  <div class="row">
+    <input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe el código">
+    <button id="enter" type="button">Entrar</button>
+  </div>
+  <div id="gerr" class="err" role="alert"></div>
+  <p class="hint">El código viene en el artículo de la etapa, solo para suscriptores.</p>
+</section>
+<main id="app" class="hidden">
+  <div class="brand">Konvexidad · Suelo · Edición 1</div>
+  <div class="stage">Etapa 3 de 8</div>
+  <h1>Concentración</h1>
+  <p class="lead">Cuenta cuántas apuestas tienes de verdad. Diez nombres que caen por el mismo motivo son una sola.</p>
+  <p class="meta">20 minutos · Ten a mano cartera, vivienda, empresa o negocio, y los ingresos de un año de tu trabajo.</p>
+
+
+  <details class="how" id="corrbox">
+    <summary>Qué cae junto: la historia en siete escenarios</summary>
+    <p class="note" style="margin:12px 0 10px">Cuánto se movieron juntos la bolsa, tres sectores, los bonos, el oro y la vivienda de EEUU en distintas crisis. Elige un escenario y úsalo para decidir qué letras de grupo poner en el paso 1.</p>
+    <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+    <p class="small" id="ctitle" style="margin:14px 0 8px"></p>
+    <div id="mx" style="overflow-x:auto"></div>
+    <p class="small" style="margin:8px 0 0">Cuanto más oscuro, más se mueven juntos. En verde, se mueven al revés. 1 es igual, 0 es sin relación.</p>
+    <div id="cumbox" style="margin-top:14px"></div>
+    <p id="cread" style="font-size:18px;line-height:1.35;margin:14px 0 4px"></p>
+    <div class="tip">
+      <p><b>Cómo leerlo.</b> Es correlación de rendimientos mensuales. No dice cuánto cae cada cosa, sino si cae a la vez.</p>
+      <p><b>Sectores.</b> Hasta 2020 son las industrias de Fama y French: tecnología es equipo de negocio y telecomunicaciones; salud incluye farmacia y equipo médico; consumo mezcla básico, discrecional y comercio. «Bolsa EEUU» es la media de sus cinco industrias. En 2022 y los últimos 5 años son los ETF sectoriales SPDR XLK, XLV y XLY y el SPY, solo precio.</p>
+      <p><b>Bonos, oro y vivienda.</b> El bono a 10 años está estimado a partir de su tipo de interés, no es un índice real. El oro es el precio mensual. La vivienda es el índice Case-Shiller nacional, que va con retraso y por eso suele mostrar menos correlación de la que hubo.</p>
+      <p><b>Cuidado con las muestras.</b> Un escenario de 9 a 31 meses es poca historia. Es solo EEUU, es el pasado, no una previsión ni una recomendación. Bitcoin y Ethereum no están: no tengo historia fiable suficiente.</p>
+      <p><b>Fuentes.</b> Bolsa, oro, tipos y vivienda: conjuntos «datasets» (Shiller, Case-Shiller). Sectores: Kenneth French Data Library. Precios de ETF: cierres mensuales de IBKR. Consultado el 11-12-2026.</p>
+    </div>
+  </details>
+
+  <div class="step">
+    <div class="n">Paso 1</div>
+    <p class="q">Lo que tengo, con su valor y qué lo haría caer</p>
+    <p class="small" style="margin:0 0 12px">Incluye cada activo de la cartera y cada pilar de tu patrimonio. Dale la misma letra (A, B, C…) a lo que caería por el mismo motivo.</p>
+    <div id="rows"></div>
+    <button id="add" class="ghost" type="button">+ Añadir otra fila</button>
+  </div>
+
+  <div class="step">
+    <div class="n">Paso 2</div>
+    <p class="q">Suma por grupo: cada grupo es una apuesta real</p>
+    <div id="groups"><div class="res dim">—</div></div>
+    <p class="small">Si dos grupos dependen de lo mismo en el fondo, cuéntalos como uno: ponles la misma letra.</p>
+  </div>
+
+  <div class="step">
+    <div class="n">Paso 3</div>
+    <p class="q">Número de apuestas reales (grupos)</p>
+    <div class="res dim" id="nap">—</div>
+  </div>
+
+  <div class="step">
+    <div class="n">Paso 4</div>
+    <p class="q">Peso del grupo que incluye mi cartera</p>
+    <label class="f" for="cart">¿QUÉ GRUPO ES MI CARTERA?</label>
+    <select id="cart" aria-label="Grupo de mi cartera"></select>
+    <div class="res dim" id="peso" style="margin-top:12px">—</div>
+    <p class="note" id="pesomsg"></p>
+  </div>
+
+  <hr>
+  <div id="out"></div>
+  <div class="tools"><button id="ex" class="link" type="button">Ver un ejemplo</button><button id="clr" class="link" type="button">Borrar todo</button></div>
+  <hr>
+  <p class="disc">Esta ficha te ayuda a medir cuánto de lo que tienes depende de lo mismo, con tus datos y tu criterio. No es una recomendación de inversión ni sustituye a un asesor financiero. No se envía ningún dato: el cálculo ocurre en tu navegador. Lo que escribes se recuerda solo en este dispositivo y «Borrar todo» lo elimina.</p>
+</main>
+
+<section id="sheet" aria-hidden="true"></section>
+</div>
+<script>
+(function(){
+"use strict";
+
+var HASH="5e6dcc01817b22017e339bbb306db2fdced8e12a2c4fd57e0e6536edbfbfe803";
+var SALT="konvexidad-suelo:";
+var $=function(id){return document.getElementById(id)};
+var NB=" ";
+function parseNum(s){
+  if(s==null) return NaN;
+  s=String(s).replace(/[€%\s ]/g,"").replace(/^[-−–+]/,"");
+  if(!s) return NaN;
+  if(s.indexOf(",")>-1) s=s.replace(/\./g,"").replace(",",".");
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");
+  var n=parseFloat(s);
+  return isFinite(n)?n:NaN;
+}
+function fmt(n,d){
+  d=d||0;
+  var neg=n<0, f=Math.abs(n).toFixed(d), p=f.split("."), i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  return (neg?"−":"")+i+(p[1]?","+p[1]:"");
+}
+function short(n){return fmt(n,1).replace(/,0$/,"")}
+function pct(n,d){return fmt(n,d==null?1:d)+NB+"%"}
+function pcts(n){return short(n)+NB+"%"}
+function eur(n){return fmt(n,0)+NB+"€"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){try{return new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}catch(_){return ""}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+function recall(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}}
+function forget(k){try{localStorage.removeItem(k)}catch(_){}}
+function fallbackCopy(t){
+  var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";
+  document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}document.body.removeChild(a);
+}
+function wireActions(getShare){
+  document.addEventListener("click",function(e){
+    var id=e.target&&e.target.id, s;
+    if(id==="copy"){
+      var t=getShare(); if(!t) return;
+      var done=function(){s=$("cok");if(s)s.textContent="Copiado."};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallbackCopy(t);done()})}
+      else{fallbackCopy(t);done()}
+    }
+    if(id==="pdf"){
+      try{window.print()}catch(_){s=$("cok");if(s)s.textContent="Usa «Imprimir» en el menú de tu navegador."}
+    }
+  });
+}
+function sha(s){
+  var b=new TextEncoder().encode(s);
+  return crypto.subtle.digest("SHA-256",b).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
+  });
+}
+function gateInit(onOpen){
+  function open(){ $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); onOpen(); }
+  function tryCode(){
+    var v=$("code").value.trim().toLowerCase();
+    if(!v){$("gerr").textContent="Escribe el código.";return}
+    if(!(window.crypto&&crypto.subtle)){$("gerr").textContent="Abre esta página desde el enlace seguro (https).";return}
+    sha(SALT+v).then(function(h){
+      if(h===HASH){try{sessionStorage.setItem("suelo_ok","1")}catch(_){}open()}
+      else{$("gerr").textContent="Ese código no es correcto. Lo encuentras en el artículo de suscriptores."}
+    });
+  }
+  $("enter").addEventListener("click",tryCode);
+  $("code").addEventListener("keydown",function(e){if(e.key==="Enter")tryCode()});
+  try{if(sessionStorage.getItem("suelo_ok")==="1") open();}catch(_){}
+}
+
+
+var KEY="suelo_e1_etapa3";
+function blank(){return {n:"",v:"",m:"",g:""}}
+var S={rows:[blank(),blank(),blank(),blank()],cart:""};
+
+function norm(g){return String(g||"").trim().toUpperCase()}
+
+function calc(){
+  var groups={}, order=[], total=0, missing=0, i, r, v, g, valid=0;
+  for(i=0;i<S.rows.length;i++){
+    r=S.rows[i]; v=parseNum(r.v);
+    if(!(v>0)) continue;
+    valid++; total+=v; g=norm(r.g);
+    if(!g){missing++; continue}
+    if(!groups[g]){groups[g]={g:g,sum:0,motivos:[],items:[]};order.push(g)}
+    groups[g].sum+=v; groups[g].items.push(r.n||"Sin nombre");
+    var mm=String(r.m||"").trim();
+    if(mm&&groups[g].motivos.indexOf(mm)<0) groups[g].motivos.push(mm);
+  }
+  var list=order.map(function(k){return groups[k]}).sort(function(a,b){return b.sum-a.sum});
+  var assigned=0; for(i=0;i<list.length;i++) assigned+=list[i].sum;
+  var cart=norm(S.cart); if(!groups[cart]) cart=order.length?order[0]:"";
+  var ok=valid>0&&missing===0&&list.length>0;
+  var w=(ok&&cart)?groups[cart].sum/total*100:NaN;
+  return {list:list,total:total,missing:missing,valid:valid,ok:ok,n:list.length,cart:cart,w:w,
+          cartSum:(ok&&cart)?groups[cart].sum:NaN};
+}
+
+function drawRows(){
+  var h="",i,r;
+  for(i=0;i<S.rows.length;i++){
+    r=S.rows[i];
+    h+='<div class="hrow"><button class="x" type="button" aria-label="Quitar" data-x="'+i+'">×</button>'
+      +'<label class="f" for="n'+i+'">QUÉ TENGO</label>'
+      +'<input id="n'+i+'" data-k="n" data-i="'+i+'" type="text" autocomplete="off" placeholder="Cartera, vivienda, mi empresa…" value="'+esc(r.n)+'">'
+      +'<div class="g"><div><label class="f" for="v'+i+'">VALOR</label><div class="u"><input id="v'+i+'" data-k="v" data-i="'+i+'" type="text" inputmode="decimal" autocomplete="off" placeholder="60.000" value="'+esc(r.v)+'"><span>€</span></div></div>'
+      +'<div><label class="f" for="g'+i+'">GRUPO (LETRA)</label><input id="g'+i+'" data-k="g" data-i="'+i+'" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" placeholder="A" value="'+esc(r.g)+'"></div></div>'
+      +'<div style="margin-top:10px"><label class="f" for="m'+i+'">¿QUÉ LO HARÍA CAER?</label>'
+      +'<input id="m'+i+'" data-k="m" data-i="'+i+'" type="text" autocomplete="off" placeholder="Una recesión, perder mi empleo…" value="'+esc(r.m)+'"></div></div>';
+  }
+  $("rows").innerHTML=h;
+}
+
+var share="";
+function render(){
+  var c=calc(), i; store(KEY,S);
+  /* paso 2 */
+  var gh="";
+  if(c.list.length){
+    for(var k=0;k<c.list.length;k++){
+      var x=c.list[k], p=x.sum/c.total*100;
+      gh+='<div class="c" style="border-top:1px solid var(--line);padding:12px 0">'
+        +'<div style="display:flex;justify-content:space-between;gap:12px;font-size:19px"><span>Grupo '+esc(x.g)+'</span><span>'+pcts(p)+'</span></div>'
+        +'<div style="height:6px;background:var(--line);margin:8px 0 6px"><div style="height:6px;width:'+Math.min(100,p).toFixed(1)+'%;background:var(--ink)"></div></div>'
+        +'<div class="note" style="font-size:14px;margin:0">'+eur(x.sum)+' · '+esc(x.items.join(", "))+(x.motivos.length?' · Cae si: '+esc(x.motivos.join("; ")):'')+'</div></div>';
+    }
+    if(c.missing) gh+='<p class="hint">Hay '+c.missing+(c.missing===1?' fila con valor y sin letra de grupo.':' filas con valor y sin letra de grupo.')+' Ponles una letra para contarlas.</p>';
+    $("groups").innerHTML=gh;
+  } else {
+    $("groups").innerHTML='<div class="res dim">'+(c.missing?'Pon una letra de grupo a las filas con valor.':'—')+'</div>';
+  }
+  /* paso 3 */
+  if(c.ok){ $("nap").className="res"; $("nap").textContent=c.n; } else { $("nap").className="res dim"; $("nap").textContent="—"; }
+  /* paso 4 */
+  var sel=$("cart"), o="";
+  for(var j=0;j<c.list.length;j++) o+='<option value="'+esc(c.list[j].g)+'"'+(c.list[j].g===c.cart?' selected':'')+'>Grupo '+esc(c.list[j].g)+'</option>';
+  if(sel.getAttribute("data-sig")!==o){ sel.innerHTML=o||'<option value="">—</option>'; sel.setAttribute("data-sig",o); }
+  sel.value=c.cart;
+  if(c.ok&&isFinite(c.w)){
+    $("peso").className="res"; $("peso").innerHTML=pct(c.w,1)+' <span style="color:var(--grey);font-size:17px">· '+eur(c.cartSum)+' de '+eur(c.total)+'</span>';
+    $("pesomsg").textContent=c.w>=50?"Más de la mitad de lo que tienes depende de lo mismo. El resto te protege menos de lo que parece.":"Ese grupo no es la mayoría, pero comprueba que el resto no dependa de lo mismo en el fondo.";
+  } else { $("peso").className="res dim"; $("peso").textContent="—"; $("pesomsg").textContent=""; }
+  /* resultado */
+  var out=$("out");
+  if(!c.ok){ out.innerHTML='<div class="empty">Completa el paso 1 con valores y letras de grupo para ver el resultado.</div>'; $("sheet").innerHTML=""; share=""; return; }
+  var line="Tengo "+c.n+(c.n===1?" apuesta real. ":" apuestas reales. ")+"El "+pcts(c.w)+" de mi patrimonio cae por el mismo motivo que mi cartera.";
+  share="Tengo "+c.n+(c.n===1?" apuesta real":" apuestas reales")+" y el "+pcts(c.w)+" de mi patrimonio cae por el mismo motivo que mi cartera. — Suelo, etapa 3 · Konvexidad";
+  out.innerHTML=
+    '<div class="card"><div class="k">Mis apuestas reales</div><div class="big">'+c.n+'</div>'
+    +'<p class="sub">y el '+pcts(c.w)+' de lo que tengo cae por el mismo motivo que mi cartera.</p>'
+    +'<div class="foot">Suelo · Etapa 3 de 8 · Edición 1 · Konvexidad</div></div>'
+    +'<p class="hint" style="margin-top:8px">Esta tarjeta solo muestra el número de apuestas y un porcentaje, por eso puedes compartirla.</p>'
+    +'<p class="line">'+esc(line)+'</p>'
+    +'<div class="tools"><button id="pdf" class="ghost" type="button">Descargar mi ficha en PDF</button>'
+    +'<button id="copy" class="ghost" type="button">Copiar para compartir</button><span id="cok" class="hint" style="margin:0"></span></div>'
+    +'<p class="hint">El PDF incluye tus importes: es tu copia privada. Si no se abre, usa «Imprimir» en el menú de tu navegador y elige «Guardar como PDF».</p>'
+    +'<p class="note" style="margin-top:18px">Siguiente: etapa 4, Reserva.</p>';
+  var t1="",t2="";
+  for(i=0;i<S.rows.length;i++){ var r=S.rows[i], vv=parseNum(r.v); if(vv>0) t1+='<tr><td>'+esc(r.n||"Sin nombre")+'</td><td>'+eur(vv)+'</td><td>'+esc(r.m||"—")+'</td><td>'+esc(norm(r.g))+'</td></tr>'; }
+  for(i=0;i<c.list.length;i++){ var q=c.list[i]; t2+='<tr><td>'+esc(q.g)+'</td><td>'+esc(q.motivos.join("; ")||"—")+'</td><td>'+eur(q.sum)+'</td><td>'+pcts(q.sum/c.total*100)+'</td></tr>'; }
+  $("sheet").innerHTML=
+    '<div class="brand">Konvexidad · Suelo · Edición 1</div><h1>Concentración</h1><p class="date">Etapa 3 de 8 · '+esc(today())+'</p>'
+    +'<p class="what">Cuenta cuántas apuestas tienes de verdad. Diez nombres que caen por el mismo motivo son una sola.</p>'
+    +'<h3>Paso 1. Lo que tengo</h3><table class="p h"><thead><tr><th>Qué tengo</th><th>Valor</th><th>¿Qué lo haría caer?</th><th>Grupo</th></tr></thead><tbody>'+t1+'</tbody></table>'
+    +'<h3>Paso 2. Suma por grupo</h3><table class="p h"><thead><tr><th>Grupo</th><th>Motivo de caída</th><th>Suma</th><th>% de mi patrimonio</th></tr></thead><tbody>'+t2+'</tbody></table>'
+    +'<table class="p"><thead><tr><th>Paso</th><th>Mi dato</th></tr></thead><tbody>'
+    +'<tr><td>3. Número de apuestas reales (grupos)</td><td>'+c.n+'</td></tr>'
+    +'<tr><td>4. Peso del grupo que incluye mi cartera (grupo '+esc(c.cart)+')</td><td>'+pcts(c.w)+'</td></tr></tbody></table>'
+    +'<p class="line">'+esc(line)+'</p>'
+    +'<p class="disc">Esta ficha mide cuánto de lo que tengo depende de lo mismo, con mis datos y mi criterio. No es una recomendación de inversión ni sustituye a un asesor financiero.</p>'
+    +'<div class="foot">Suelo · Etapa 3 de 8 · Edición 1 · Konvexidad</div>';
+}
+
+var SCEN=[{"k": "t_old", "chip": "Todo 1987–2020", "title": "Todo el periodo, 1987–2020. Calma y crisis mezcladas.", "read": "En tiempos normales las clases de activos apenas se mueven juntas (bolsa y bonos: −0,03). Los sectores sí: tecnología, salud y consumo se mueven con la bolsa entre 0,80 y 0,92.", "showcum": false, "n": 397, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo", "Bonos 10 años", "Oro", "Vivienda"], "corr": [[1.0, 0.85, 0.8, 0.92, -0.03, -0.12, 0.07], [0.85, 1.0, 0.56, 0.71, -0.07, -0.11, 0.03], [0.8, 0.56, 1.0, 0.7, 0.04, -0.04, 0.03], [0.92, 0.71, 0.7, 1.0, 0.01, -0.14, 0.05], [-0.03, -0.07, 0.04, 0.01, 1.0, 0.12, -0.15], [-0.12, -0.11, -0.04, -0.14, 0.12, 1.0, -0.08], [0.07, 0.03, 0.03, 0.05, -0.15, -0.08, 1.0]], "cum": [2808.1, 2612.9, 3826.6, 2825.3, 51.2, 291.4, 237.4], "cumlabel": "acumulado"}, {"k": "burbuja", "chip": "Burbuja 2000–02", "title": "Burbuja tecnológica, de marzo de 2000 a septiembre de 2002.", "read": "La tecnología cayó un 77 %, pero consumo, bonos, oro y vivienda no cayeron. Aquí diversificar entre sectores y entre activos sí funcionó.", "showcum": true, "n": 31, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo", "Bonos 10 años", "Oro", "Vivienda"], "corr": [[1.0, 0.83, 0.54, 0.83, -0.31, -0.35, -0.3], [0.83, 1.0, 0.28, 0.55, -0.19, -0.25, -0.34], [0.54, 0.28, 1.0, 0.31, -0.11, -0.1, -0.1], [0.83, 0.55, 0.31, 1.0, -0.34, -0.3, -0.23], [-0.31, -0.19, -0.11, -0.34, 1.0, 0.13, 0.35], [-0.35, -0.25, -0.1, -0.3, 0.13, 1.0, -0.06], [-0.3, -0.34, -0.1, -0.23, 0.35, -0.06, 1.0]], "cum": [-26.3, -76.8, -14.7, 1.7, 21.7, 6.3, 23.1], "cumlabel": "acumulado"}, {"k": "gfc", "chip": "Crisis 2007–09", "title": "Crisis financiera, de octubre de 2007 a febrero de 2009.", "read": "Los sectores cayeron a la vez: se mueven con la bolsa entre 0,85 y 0,96. Bonos (+14 %) y oro (+32 %) subieron; la vivienda cayó un 16 %.", "showcum": true, "n": 17, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo", "Bonos 10 años", "Oro", "Vivienda"], "corr": [[1.0, 0.93, 0.85, 0.96, 0.26, -0.08, 0.26], [0.93, 1.0, 0.71, 0.88, 0.06, -0.12, 0.2], [0.85, 0.71, 1.0, 0.81, 0.42, 0.08, 0.01], [0.96, 0.88, 0.81, 1.0, 0.31, 0.02, 0.26], [0.26, 0.06, 0.42, 0.31, 1.0, 0.24, -0.34], [-0.08, -0.12, 0.08, 0.02, 0.24, 1.0, 0.16], [0.26, 0.2, 0.01, 0.26, -0.34, 0.16, 1.0]], "cum": [-46.1, -48.0, -29.1, -35.9, 13.8, 32.3, -15.5], "cumlabel": "acumulado"}, {"k": "infl", "chip": "Inflación 1973–74", "title": "Inflación y subida de tipos, de enero de 1973 a septiembre de 1974.", "read": "Bolsa y sectores cayeron entre un 42 % y un 55 %, y los bonos también (−11 %). Solo el oro subió.", "showcum": true, "n": 21, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo", "Bonos 10 años", "Oro"], "corr": [[1.0, 0.91, 0.84, 0.94, 0.16, 0.27], [0.91, 1.0, 0.82, 0.81, 0.13, 0.38], [0.84, 0.82, 1.0, 0.75, 0.1, 0.29], [0.94, 0.81, 0.75, 1.0, 0.05, 0.21], [0.16, 0.13, 0.1, 0.05, 1.0, -0.2], [0.27, 0.38, 0.29, 0.21, -0.2, 1.0]], "cum": [-47.2, -41.9, -46.5, -54.5, -10.9, 137.5], "cumlabel": "acumulado"}, {"k": "t22", "chip": "Tipos 2022", "title": "Subida de tipos, de enero a septiembre de 2022.", "read": "Bolsa, tecnología, consumo discrecional y bonos cayeron a la vez, con correlaciones de 0,76 a 0,99. Son solo 9 meses: tómalo como indicio, no como regla.", "showcum": true, "n": 9, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo discrecional", "Bonos 10 años", "Oro", "Vivienda"], "corr": [[1.0, 0.99, 0.79, 0.94, 0.8, -0.1, 0.06], [0.99, 1.0, 0.77, 0.95, 0.81, -0.17, 0.01], [0.79, 0.77, 1.0, 0.73, 0.43, -0.09, 0.17], [0.94, 0.95, 0.73, 1.0, 0.76, -0.2, -0.17], [0.8, 0.81, 0.43, 0.76, 1.0, -0.06, -0.22], [-0.1, -0.17, -0.09, -0.2, -0.06, 1.0, 0.55], [0.06, 0.01, 0.17, -0.17, -0.22, 0.55, 1.0]], "cum": [-24.8, -31.7, -14.0, -30.3, -16.1, -6.1, 6.3], "cumlabel": "acumulado"}, {"k": "recent", "chip": "Últimos 5 años", "title": "Últimos 5 años, de enero de 2022 a noviembre de 2026.", "read": "Tecnología y consumo discrecional se mueven casi igual que la bolsa (0,86 a 0,88). Salud y oro, mucho menos. Los bonos acumulan −25 % y el oro +141 %.", "showcum": true, "n": 57, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo discrecional", "Bonos 10 años", "Oro", "Vivienda"], "corr": [[1.0, 0.88, 0.57, 0.86, 0.38, 0.04, -0.13], [0.88, 1.0, 0.32, 0.73, 0.3, -0.02, -0.17], [0.57, 0.32, 1.0, 0.35, 0.32, 0.03, 0.02], [0.86, 0.73, 0.35, 1.0, 0.34, -0.0, -0.13], [0.38, 0.3, 0.32, 0.34, 1.0, 0.3, -0.31], [0.04, -0.02, 0.03, -0.0, 0.3, 1.0, 0.01], [-0.13, -0.17, 0.02, -0.13, -0.31, 0.01, 1.0]], "cum": [60.6, 125.2, 19.5, 6.5, -25.4, 141.3, 18.9], "cumlabel": "acumulado"}, {"k": "bad", "chip": "Peores meses", "title": "El 10 % peor de los meses de bolsa, 1987–2020 (40 meses).", "read": "En esos meses, de media, todos los sectores bajaron y bonos y oro subieron un poco. La protección de los bonos y el oro depende de qué cause la caída.", "showcum": true, "n": 40, "cols": ["Bolsa EEUU", "Tecnología", "Salud", "Consumo", "Bonos 10 años", "Oro", "Vivienda"], "corr": [[1.0, 0.54, 0.71, 0.92, 0.14, 0.13, 0.1], [0.54, 1.0, 0.15, 0.35, -0.02, 0.18, -0.26], [0.71, 0.15, 1.0, 0.65, 0.19, 0.06, -0.07], [0.92, 0.35, 0.65, 1.0, 0.15, 0.18, 0.06], [0.14, -0.02, 0.19, 0.15, 1.0, 0.1, 0.13], [0.13, 0.18, 0.06, 0.18, 0.1, 1.0, -0.15], [0.1, -0.26, -0.07, 0.06, 0.13, -0.15, 1.0]], "cum": [-7.5, -9.8, -6.0, -6.4, 0.9, 1.7, 0.1], "cumlabel": "media mensual"}];
+var AB={"Bolsa EEUU":"Bolsa","Tecnología":"Tec.","Salud":"Salud","Consumo":"Cons.","Consumo discrecional":"Cons.","Bonos 10 años":"Bonos","Oro":"Oro","Vivienda":"Viv."};
+var curS=0;
+var AB2={"Bolsa EEUU":"Bolsa","Tecnología":"Tecnol.","Salud":"Salud","Consumo":"Consumo","Consumo discrecional":"Cons. disc.","Bonos 10 años":"Bonos","Oro":"Oro","Vivienda":"Vivienda"};
+function sg(x){return (x<0?"\u2212":"+")+short(Math.abs(x))+NB+"%"}
+function cc(x){return (x<0?"\u2212":"")+fmt(Math.abs(x),2)}
+function drawScen(){
+  var i,j,h="",s=SCEN[curS],n=s.cols.length;
+  var ch=""; for(i=0;i<SCEN.length;i++) ch+='<button type="button" class="'+(i===curS?"sel":"ghost")+'" data-sc="'+i+'" style="padding:8px 12px;font-size:13px">'+esc(SCEN[i].chip)+'</button>';
+  $("chips").innerHTML=ch;
+  $("ctitle").textContent=s.title+" · "+s.n+" meses"+(s.n<30?" (muestra pequeña)":"");
+  h='<table class="t" style="table-layout:fixed;width:100%"><colgroup><col style="width:21%">'+new Array(n+1).join('<col>')+'</colgroup><thead><tr><th style="text-align:left"></th>';
+  for(j=0;j<n;j++) h+='<th style="letter-spacing:0;font-size:9px;padding:6px 0">'+esc(AB[s.cols[j]]||s.cols[j])+'</th>';
+  h+='</tr></thead><tbody>';
+  for(i=0;i<n;i++){
+    h+='<tr><td style="text-align:left;font-size:11px">'+esc(AB2[s.cols[i]]||s.cols[i])+'</td>';
+    for(j=0;j<n;j++){
+      var c=s.corr[i][j], a=Math.min(1,Math.abs(c))*0.62, bg, col="var(--ink)";
+      if(i===j){h+='<td style="color:var(--grey)">\u00b7</td>';continue}
+      bg=c>=0?"rgba(17,17,17,"+a.toFixed(2)+")":"rgba(47,74,58,"+a.toFixed(2)+")";
+      if(a>0.36) col="#fff";
+      h+='<td style="background:'+bg+';color:'+col+';font-size:11.5px;padding:9px 0">'+cc(c)+'</td>';
+    }
+    h+='</tr>';
+  }
+  h+='</tbody></table>';
+  $("mx").innerHTML=h;
+  if(s.showcum){
+    var cb='<p class="small" style="margin:0 0 6px">'+(s.cumlabel==="media mensual"?"Lo que hizo cada uno, de media en un mes de esos:":"Lo que hizo cada uno en ese escenario (acumulado):")+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-family:var(--sans);font-size:13px">';
+    for(i=0;i<n;i++) cb+='<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:4px 0"><span>'+esc(s.cols[i])+'</span><b style="font-weight:600">'+sg(s.cum[i])+'</b></div>';
+    $("cumbox").innerHTML=cb+'</div>';
+  } else $("cumbox").innerHTML="";
+  $("cread").textContent=s.read;
+}
+$("chips").addEventListener("click",function(e){
+  var v=e.target.getAttribute&&e.target.getAttribute("data-sc");
+  if(v==null) return; curS=+v; drawScen();
+});
+function start(){
+  var j=recall(KEY);
+  if(j&&typeof j==="object"&&j.rows&&j.rows.length){
+    S.rows=j.rows.slice(0,30).map(function(r){return {n:String(r.n||""),v:String(r.v||""),m:String(r.m||""),g:String(r.g||"")}});
+    S.cart=String(j.cart||"");
+  }
+  drawRows(); drawScen(); render();
+}
+$("rows").addEventListener("input",function(e){
+  var t=e.target, k=t.getAttribute("data-k"), i=t.getAttribute("data-i");
+  if(k==null||i==null) return;
+  S.rows[+i][k]=t.value; render();
+});
+$("rows").addEventListener("click",function(e){
+  var x=e.target.getAttribute&&e.target.getAttribute("data-x");
+  if(x==null) return;
+  S.rows.splice(+x,1); if(!S.rows.length) S.rows.push(blank());
+  drawRows(); render();
+});
+$("add").addEventListener("click",function(){ if(S.rows.length<30){S.rows.push(blank());drawRows();render();} });
+$("cart").addEventListener("change",function(){S.cart=$("cart").value;render()});
+$("clr").addEventListener("click",function(){S={rows:[blank(),blank(),blank(),blank()],cart:""};forget(KEY);drawRows();render()});
+$("ex").addEventListener("click",function(){
+  S={rows:[
+    {n:"Cartera indexada",v:"60.000",m:"Una caída de la bolsa mundial",g:"A"},
+    {n:"Acciones de mi empresa",v:"20.000",m:"Una caída de la bolsa mundial",g:"A"},
+    {n:"Mi trabajo (ingresos de un año)",v:"40.000",m:"Perder mi empleo",g:"B"},
+    {n:"Vivienda",v:"150.000",m:"Caída del mercado inmobiliario",g:"C"}
+  ],cart:"A"};
+  drawRows();render();
+});
+wireActions(function(){return share});
+gateInit(start);
+window.__e3={calc:function(s){S=s;return calc()}};
+
+})();
+</script>
+</body>
+</html>

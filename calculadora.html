@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Mi suelo · Konvexidad</title>
+<meta name="claude:search" content="Calculadora de una página con puerta de código. Escribes tus activos, el importe y la caída que supones para cada uno, y tu límite de pérdida en euros o en porcentaje. Muestra el peor caso en euros y en porcentaje, si queda dentro o por encima del límite, la ganancia necesaria para recuperarse y qué activo explica la pérdida. Tiene tarjeta para compartir y versión para imprimir en PDF. Estilo sobrio, fondo crema y tipografía con serifa.">
+<style>
+:root{
+  --bg:#f6f3ec; --card:#fbf9f4; --ink:#111; --grey:#6b665d; --line:#cfc8bb;
+  --ok:#2f4a3a; --over:#8a2b1f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+.brand{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+h1{font-weight:400;font-size:34px;line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--grey);font-size:17px;margin:0 0 26px}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+label.f{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:var(--grey);margin:0 0 6px}
+input[type=text],input[type=password]{
+  width:100%;font:inherit;font-family:var(--sans);font-size:16px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:2px;padding:11px 12px;outline:none}
+input:focus{border-color:var(--ink)}
+button{font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--bg);background:var(--ink);
+  border:1px solid var(--ink);border-radius:2px;padding:11px 18px;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost:hover{border-color:var(--ink)}
+button.link{background:none;border:0;color:var(--grey);padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
+.gate{padding-top:10vh}
+.gate .row{display:flex;gap:10px;margin-top:6px}
+.gate .row input{flex:1}
+.err{color:var(--over);font-family:var(--sans);font-size:13px;min-height:20px;margin-top:10px}
+.hint{font-family:var(--sans);font-size:12px;color:var(--grey);margin-top:14px}
+.asset{border:1px solid var(--line);background:var(--card);padding:14px;margin-bottom:10px;position:relative}
+.asset .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.asset .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--grey);font-size:20px;line-height:1;padding:4px 8px;cursor:pointer}
+.tools{display:flex;gap:16px;align-items:center;margin:14px 0 0;flex-wrap:wrap}
+.q{font-size:17px;margin:0 0 14px;color:var(--ink)}
+.lim2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lim2 .u{position:relative}
+.lim2 .u span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:14px;color:var(--grey);pointer-events:none}
+.lim2 input{padding-right:30px}
+.small{font-family:var(--sans);font-size:12px;color:var(--grey);margin:10px 0 0}
+.card{border:1px solid var(--ink);background:var(--card);padding:26px 22px;text-align:left}
+.card .k{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.card .big{font-size:52px;line-height:1.05;margin:10px 0 6px;letter-spacing:-.02em}
+.card .sub{font-size:16px;color:var(--grey);margin:0}
+.card .foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.sum{margin:22px 0 6px;border-top:1px solid var(--line)}
+.sum .l{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
+.sum .l span:last-child{font-family:var(--sans);font-size:15px;text-align:right}
+.status{font-size:18px;margin:18px 0 4px}
+.status.ok{color:var(--ok)} .status.over{color:var(--over)}
+.note{font-size:16px;color:var(--grey);margin:6px 0}
+h2{font-weight:400;font-size:22px;margin:0 0 4px}
+.c{margin:14px 0}
+.c .top{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.c .top span:last-child{font-family:var(--sans);font-size:14px;color:var(--grey);text-align:right}
+.bar{height:3px;background:var(--line);margin-top:6px}
+.bar i{display:block;height:3px;background:var(--ink)}
+.disc{font-family:var(--sans);font-size:12px;color:var(--grey);line-height:1.55}
+.empty{color:var(--grey);font-size:17px;border:1px dashed var(--line);padding:22px;text-align:center}
+.hidden{display:none!important}
+
+/* ficha para imprimir: invisible en pantalla */
+#sheet{display:none}
+@media print{
+  @page{size:A4;margin:18mm}
+  html,body{background:#fff!important}
+  body{color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #gate,#app{display:none!important}
+  #sheet{display:block!important}
+  .wrap{max-width:none;padding:0}
+  #sheet .brand{font-size:10px}
+  #sheet h1{font-size:30px;margin:6px 0 2px}
+  #sheet .date{font-family:var(--sans);font-size:12px;color:#6b665d;margin:0 0 18px}
+  #sheet table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:14px}
+  #sheet th{font-family:var(--sans);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6b665d;text-align:right;font-weight:400;padding:6px 0;border-bottom:1px solid #111}
+  #sheet th:first-child,#sheet td:first-child{text-align:left}
+  #sheet td{padding:7px 0;border-bottom:1px solid #cfc8bb;text-align:right}
+  #sheet tfoot td{border-bottom:0;border-top:1px solid #111;font-weight:600}
+  #sheet .big{font-size:44px;margin:4px 0 2px;letter-spacing:-.02em}
+  #sheet .sum .l{font-size:15px;padding:8px 0}
+  #sheet .disc{font-size:10px;margin-top:22px}
+  #sheet .foot{margin-top:16px;padding-top:10px;border-top:1px solid #cfc8bb;font-family:var(--sans);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#6b665d}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- PUERTA -->
+<section id="gate" class="gate">
+  <div class="brand">Konvexidad · Suelo · Edición 1</div>
+  <h1>Mi suelo</h1>
+  <p class="lead">Una calculadora para saber cuánto puedes perder en el peor caso que tú mismo supones.</p>
+  <label class="f" for="code">CÓDIGO DE LA EDICIÓN</label>
+  <div class="row">
+    <input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Escribe el código">
+    <button id="enter" type="button">Entrar</button>
+  </div>
+  <div id="gerr" class="err" role="alert"></div>
+  <p class="hint">El código viene en el artículo de la etapa 3, solo para suscriptores.</p>
+</section>
+
+<!-- APP -->
+<main id="app" class="hidden">
+  <div class="brand">Konvexidad · Suelo · Edición 1</div>
+  <h1>Mi suelo</h1>
+  <p class="lead">Escribe lo que tienes y cuánto crees que podría caer cada cosa en un mal momento. La cuenta es tuya.</p>
+
+  <label class="f">MI LÍMITE</label>
+  <p class="q">¿Cuánto puedo perder sin que me cambie la vida?</p>
+  <div class="lim2">
+    <div><label class="f" for="limp">EN PORCENTAJE</label>
+      <div class="u"><input id="limp" type="text" inputmode="decimal" value="40" aria-label="Pérdida que puedo soportar, en porcentaje" autocomplete="off"><span>%</span></div></div>
+    <div><label class="f" for="lime">EN EUROS</label>
+      <div class="u"><input id="lime" type="text" inputmode="decimal" placeholder="" aria-label="Pérdida que puedo soportar, en euros" autocomplete="off"><span>€</span></div></div>
+  </div>
+  <p class="small" id="limnote">Escribe uno de los dos. El otro se calcula con lo que tienes invertido.</p>
+
+  <hr>
+
+  <label class="f">LO QUE TENGO</label>
+  <div id="rows"></div>
+  <div class="tools">
+    <button id="add" class="ghost" type="button">+ Añadir</button>
+    <button id="ex" class="link" type="button">Ver un ejemplo</button>
+    <button id="clr" class="link" type="button">Borrar todo</button>
+  </div>
+
+  <hr>
+
+  <div id="out"></div>
+
+  <hr>
+  <p class="disc">Esta herramienta mide riesgo con los datos y supuestos que introduces tú. No es una recomendación de inversión, no sugiere qué comprar ni vender y no sustituye a un asesor financiero. Las caídas pasadas no garantizan las futuras, y una caída mayor que la supuesta es siempre posible. No se envía ningún dato: el cálculo ocurre en tu navegador. Lo que escribes se recuerda solo en este dispositivo y «Borrar todo» lo elimina.</p>
+</main>
+
+<!-- FICHA PARA PDF (solo se ve al imprimir) -->
+<section id="sheet" aria-hidden="true"></section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var HASH="5e6dcc01817b22017e339bbb306db2fdced8e12a2c4fd57e0e6536edbfbfe803";
+  var SALT="konvexidad-suelo:";
+  var KEY="suelo_e1_v1";
+  var $=function(id){return document.getElementById(id)};
+  var NB=" ";
+
+  /* ---------- números en español ---------- */
+  function parseNum(s){
+    if(s==null) return NaN;
+    s=String(s).replace(/[€%\s ]/g,"").replace(/^[-−–+]/,"");
+    if(!s) return NaN;
+    if(s.indexOf(",")>-1) s=s.replace(/\./g,"").replace(",",".");
+    else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");
+    var n=parseFloat(s);
+    return isFinite(n)?n:NaN;
+  }
+  function fmt(n,d){
+    d=d||0;
+    var neg=n<0, f=Math.abs(n).toFixed(d), p=f.split("."), i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");
+    return (neg?"−":"")+i+(p[1]?","+p[1]:"");
+  }
+  function pct(n,d){return fmt(n,d==null?1:d)+NB+"%"}
+  function eur(n){return fmt(n,0)+NB+"€"}
+  function short(n){return fmt(n,1).replace(/,0$/,"")}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+  /* ---------- cálculo (expuesto para pruebas) ----------
+     lim = {mode:"pct"|"eur", pct:"40", eur:"17.000"} */
+  function compute(items,lim){
+    var rows=[],total=0,loss=0,i,r;
+    for(i=0;i<items.length;i++){
+      r=items[i];
+      var amt=parseNum(r.amt), dd=parseNum(r.dd);
+      if(!(amt>0)||!isFinite(dd)) continue;
+      dd=Math.min(dd,100);
+      rows.push({name:(r.name||"").trim()||"Activo "+(rows.length+1),amt:amt,dd:dd,loss:amt*dd/100});
+      total+=amt; loss+=amt*dd/100;
+    }
+    var ddTot=total>0?loss/total*100:0;
+    lim=lim||{mode:"pct",pct:"40"};
+    var l=NaN;
+    if(lim.mode==="eur"){var e=parseNum(lim.eur); if(total>0&&e>0) l=e/total*100;}
+    else{ l=parseNum(lim.pct); }
+    if(isFinite(l)&&l>0) l=Math.min(Math.max(l,0.1),100); else l=NaN;
+    var rec=ddTot>=100?null:(1/(1-ddTot/100)-1)*100;
+    rows.forEach(function(x){x.share=loss>0?x.loss/loss*100:0;x.weight=total>0?x.amt/total*100:0});
+    rows.sort(function(a,b){return b.loss-a.loss});
+    return {rows:rows,total:total,loss:loss,ddTot:ddTot,lim:l,rec:rec,limEur:isFinite(l)?total*l/100:NaN};
+  }
+  window.__suelo={compute:compute,parseNum:parseNum,fmt:fmt};
+
+  /* ---------- estado ---------- */
+  function blank(){return [{name:"",amt:"",dd:""},{name:"",amt:"",dd:""},{name:"",amt:"",dd:""}]}
+  var S={rows:blank(),mode:"pct",pct:"40",eur:""};
+
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}}
+  function load(){
+    try{
+      var j=JSON.parse(localStorage.getItem(KEY)||"null");
+      if(j&&Array.isArray(j.rows)&&j.rows.length){
+        S.rows=j.rows.map(function(r){return {name:String(r.name||""),amt:String(r.amt||""),dd:String(r.dd||"")}});
+        S.mode=j.mode==="eur"?"eur":"pct"; S.pct=String(j.pct||"40"); S.eur=String(j.eur||"");
+      }
+    }catch(_){}
+  }
+
+  function drawRows(){
+    var h="";
+    S.rows.forEach(function(r,i){
+      h+='<div class="asset">'
+        +'<button class="x" type="button" aria-label="Quitar" data-x="'+i+'">×</button>'
+        +'<label class="f" for="n'+i+'">NOMBRE</label>'
+        +'<input id="n'+i+'" type="text" data-k="name" data-i="'+i+'" value="'+esc(r.name)+'" placeholder="Activo '+(i+1)+'" autocomplete="off">'
+        +'<div class="g"><div><label class="f" for="a'+i+'">IMPORTE (€)</label>'
+        +'<input id="a'+i+'" type="text" inputmode="decimal" data-k="amt" data-i="'+i+'" value="'+esc(r.amt)+'" placeholder="10.000" autocomplete="off"></div>'
+        +'<div><label class="f" for="d'+i+'">CAÍDA POSIBLE (%)</label>'
+        +'<input id="d'+i+'" type="text" inputmode="decimal" data-k="dd" data-i="'+i+'" value="'+esc(r.dd)+'" placeholder="50" autocomplete="off"></div></div>'
+        +'</div>';
+    });
+    $("rows").innerHTML=h;
+  }
+
+  /* ---------- salida ---------- */
+  var lastShare="";
+  function today(){
+    try{return new Date().toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}catch(_){return ""}
+  }
+  function syncLimitFields(c){
+    if(S.mode==="pct"){
+      $("lime").value=(c.total>0&&isFinite(c.limEur))?fmt(c.limEur,0):"";
+    }else{
+      $("limp").value=isFinite(c.lim)?short(c.lim):"";
+    }
+    var n=$("limnote");
+    if(c.total<=0) n.textContent="Escribe uno de los dos. El otro se calcula cuando indiques lo que tienes invertido.";
+    else if(isFinite(c.lim)) n.textContent="Pierdo como máximo "+eur(c.limEur)+", que es el "+pct(c.lim,1)+" de los "+eur(c.total)+" que tengo invertidos.";
+    else n.textContent="Escribe tu límite en porcentaje o en euros.";
+  }
+
+  function render(){
+    var c=compute(S.rows,{mode:S.mode,pct:S.pct,eur:S.eur}), out=$("out");
+    syncLimitFields(c);
+    save();
+    if(!c.rows.length){
+      out.innerHTML='<div class="empty">Añade al menos un activo con su importe y su caída posible.</div>';
+      $("sheet").innerHTML=""; lastShare=""; return;
+    }
+    var hasLim=isFinite(c.lim), diff=hasLim?c.ddTot-c.lim:0, over=hasLim&&diff>0.05, st="", sumLim="";
+    if(hasLim){
+      var gap=Math.abs(c.loss-c.limEur);
+      if(over){
+        st='<p class="status over">Por encima de tu límite: te pasas '+eur(gap)+' ('+fmt(diff,1)+' puntos).</p>';
+      }else{
+        st='<p class="status ok">Dentro de tu límite: te sobran '+eur(Math.max(c.limEur-c.loss,0))+' ('+fmt(Math.max(-diff,0),1)+' puntos).</p>';
+      }
+      sumLim='<div class="l"><span>Pérdida que puedo soportar</span><span>'+eur(c.limEur)+' · '+pct(c.lim,1)+'</span></div>';
+    }
+    var sum='<div class="sum">'+sumLim
+      +'<div class="l"><span>Peor caso que supongo</span><span>'+eur(c.loss)+' · '+pct(c.ddTot,1)+'</span></div>'
+      +'<div class="l"><span>Lo que tengo invertido</span><span>'+eur(c.total)+'</span></div></div>';
+    var recTxt=c.rec==null?"No hay vuelta posible desde una pérdida total."
+      :"Para volver al punto de partida después de ese golpe necesitarías ganar un "+pct(c.rec,1)+".";
+    var top=c.rows[0], conc="";
+    if(c.rows.length>1 && top.share>=60){
+      conc='Un solo activo, «'+esc(top.name)+'», explica el '+pct(top.share,0)+' de la pérdida.';
+    }
+    var list=c.rows.map(function(x){
+      return '<div class="c"><div class="top"><span>'+esc(x.name)+'</span><span>'+eur(x.loss)+' · '+pct(x.share,0)+' de la pérdida</span></div>'
+        +'<div class="bar"><i style="width:'+Math.min(x.share,100).toFixed(1)+'%"></i></div>'
+        +'<div class="note" style="font-size:14px;font-family:var(--sans)">Pesa un '+pct(x.weight,0)+' de lo que tienes y supones que puede caer un '+short(x.dd)+NB+"%"+'.</div></div>';
+    }).join("");
+
+    lastShare="Mi suelo es "+pct(c.ddTot,1)+(hasLim?". Mi límite, "+pct(c.lim,1):"")+". — Suelo, Edición 1 · Konvexidad";
+    out.innerHTML=
+      '<div class="card" id="card"><div class="k">Mi suelo</div>'
+      +'<div class="big">'+pct(c.ddTot,1)+'</div>'
+      +'<p class="sub">Es lo máximo que perdería en el peor caso que supongo.</p>'
+      +'<div class="foot">'+(hasLim?'Mi límite: '+pct(c.lim,1)+' · ':'')+'Suelo · Edición 1 · Konvexidad</div></div>'
+      +'<p class="hint" style="margin-top:8px">Esta tarjeta solo muestra porcentajes, por eso puedes compartirla.</p>'
+      +sum+st+'<p class="note">'+recTxt+'</p>'+(conc?'<p class="note">'+conc+'</p>':'')
+      +'<hr><h2>De dónde sale la pérdida</h2>'+list
+      +'<div class="tools"><button id="pdf" class="ghost" type="button">Descargar mi ficha en PDF</button>'
+      +'<button id="copy" class="ghost" type="button">Copiar para compartir</button><span id="cok" class="hint" style="margin:0"></span></div>'
+      +'<p class="hint">El PDF incluye tus importes: es tu copia privada. Si no se abre, usa «Imprimir» en el menú de tu navegador y elige «Guardar como PDF».</p>';
+
+    /* ficha imprimible */
+    var trs=c.rows.map(function(x){
+      return '<tr><td>'+esc(x.name)+'</td><td>'+eur(x.amt)+'</td><td>'+short(x.dd)+NB+"%"+'</td><td>'+eur(x.loss)+'</td></tr>';
+    }).join("");
+    $("sheet").innerHTML=
+      '<div class="brand">Konvexidad · Suelo · Edición 1</div><h1>Mi suelo</h1><p class="date">'+esc(today())+'</p>'
+      +'<div class="k brand">Mi peor caso</div><div class="big">'+pct(c.ddTot,1)+'</div>'
+      +'<table><thead><tr><th>Activo</th><th>Importe</th><th>Caída supuesta</th><th>Pérdida</th></tr></thead><tbody>'+trs+'</tbody>'
+      +'<tfoot><tr><td>Total</td><td>'+eur(c.total)+'</td><td>'+pct(c.ddTot,1)+'</td><td>'+eur(c.loss)+'</td></tr></tfoot></table>'
+      +'<div class="sum">'+sumLim+'<div class="l"><span>Peor caso que supongo</span><span>'+eur(c.loss)+' · '+pct(c.ddTot,1)+'</span></div>'
+      +(hasLim?'<div class="l"><span>'+(over?'Por encima de mi límite en':'Margen respecto a mi límite')+'</span><span>'+eur(over?c.loss-c.limEur:Math.max(c.limEur-c.loss,0))+' · '+fmt(Math.abs(diff),1)+' puntos</span></div>':'')
+      +'<div class="l"><span>Para recuperarme necesitaría ganar</span><span>'+(c.rec==null?"—":pct(c.rec,1))+'</span></div></div>'
+      +(conc?'<p style="font-size:14px;margin:14px 0 0">'+conc+'</p>':'')
+      +'<p class="disc">Esta ficha mide riesgo con los datos y supuestos que introduje yo. No es una recomendación de inversión ni sustituye a un asesor financiero. Las caídas pasadas no garantizan las futuras.</p>'
+      +'<div class="foot">Suelo · Edición 1 · Konvexidad</div>';
+  }
+
+  /* ---------- eventos ---------- */
+  $("rows").addEventListener("input",function(e){
+    var t=e.target,i=t.getAttribute("data-i"),k=t.getAttribute("data-k");
+    if(i==null||!k) return; S.rows[+i][k]=t.value; render();
+  });
+  $("rows").addEventListener("click",function(e){
+    var x=e.target.getAttribute&&e.target.getAttribute("data-x");
+    if(x==null) return;
+    S.rows.splice(+x,1); if(!S.rows.length) S.rows.push({name:"",amt:"",dd:""});
+    drawRows(); render();
+  });
+  $("limp").addEventListener("input",function(){S.mode="pct";S.pct=$("limp").value;render()});
+  $("lime").addEventListener("input",function(){S.mode="eur";S.eur=$("lime").value;render()});
+  $("add").addEventListener("click",function(){S.rows.push({name:"",amt:"",dd:""});drawRows();render()});
+  $("clr").addEventListener("click",function(){
+    S={rows:blank(),mode:"pct",pct:"40",eur:""};
+    try{localStorage.removeItem(KEY)}catch(_){}
+    $("limp").value="40"; $("lime").value=""; drawRows(); render();
+  });
+  $("ex").addEventListener("click",function(){
+    S.rows=[{name:"Activo A (ejemplo)",amt:"20.000",dd:"50"},{name:"Activo B (ejemplo)",amt:"10.000",dd:"30"},{name:"Activo C (ejemplo)",amt:"5.000",dd:"20"}];
+    S.mode="pct"; S.pct="40"; $("limp").value="40"; drawRows(); render();
+  });
+  document.addEventListener("click",function(e){
+    var id=e.target&&e.target.id, s;
+    if(id==="copy"&&lastShare){
+      var done=function(){s=$("cok");if(s)s.textContent="Copiado."};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastShare).then(done,function(){fallbackCopy(lastShare);done()})}
+      else{fallbackCopy(lastShare);done()}
+    }
+    if(id==="pdf"){
+      try{window.print()}catch(_){s=$("cok");if(s)s.textContent="Usa «Imprimir» en el menú de tu navegador."}
+    }
+  });
+  function fallbackCopy(t){
+    var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";
+    document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}document.body.removeChild(a);
+  }
+
+  /* ---------- puerta ---------- */
+  function sha(s){
+    var b=new TextEncoder().encode(s);
+    return crypto.subtle.digest("SHA-256",b).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf),function(x){return ("0"+x.toString(16)).slice(-2)}).join("");
+    });
+  }
+  function open(){
+    load();
+    $("limp").value=S.mode==="pct"?S.pct:"";
+    $("lime").value=S.mode==="eur"?S.eur:"";
+    $("gate").classList.add("hidden"); $("app").classList.remove("hidden");
+    drawRows(); render();
+  }
+  function tryCode(){
+    var v=$("code").value.trim().toLowerCase();
+    if(!v){$("gerr").textContent="Escribe el código.";return}
+    if(!(window.crypto&&crypto.subtle)){$("gerr").textContent="Abre esta página desde el enlace seguro (https).";return}
+    sha(SALT+v).then(function(h){
+      if(h===HASH){try{sessionStorage.setItem("suelo_ok","1")}catch(_){}open()}
+      else{$("gerr").textContent="Ese código no es correcto. Lo encuentras en el artículo de suscriptores."}
+    });
+  }
+  $("enter").addEventListener("click",tryCode);
+  $("code").addEventListener("keydown",function(e){if(e.key==="Enter")tryCode()});
+  try{if(sessionStorage.getItem("suelo_ok")==="1") open();}catch(_){}
+})();
+</script>
+</body>
+</html>
