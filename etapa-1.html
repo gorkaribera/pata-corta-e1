@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <title>Etapa 1 · Límite · Konvexidad</title>
-<meta name="claude:search" content="Ficha de una página con puerta de código. Cuatro pasos: cuánto dinero se podría invertir, cuánta pérdida se puede soportar (en euros y en porcentaje, enlazados), qué peso tiene ese límite y una prueba de sueño. Termina con una frase compartible y un botón para guardar la ficha en PDF. Estilo sobrio, fondo crema y tipografía con serifa.">
+<meta name="claude:search" content="Ficha de una página con puerta de código. Cuatro pasos: cuánto dinero se tiene invertido o preparado para invertir, cuánta pérdida se puede soportar (en euros y en porcentaje, enlazados), qué peso tiene ese límite y una prueba de sueño. Termina con una frase compartible y un botón para guardar la ficha en PDF. Estilo sobrio, fondo crema y tipografía con serifa.">
 <style>
 :root{
   --bg:#f6f3ec; --card:#fbf9f4; --ink:#111; --grey:#6b665d; --line:#cfc8bb;
@@ -131,8 +131,9 @@ details.how .tip p{margin:0 0 8px}
 
   <div class="step">
     <div class="n">Paso 1</div>
-    <p class="q">Dinero que podría invertir hoy, sin tocar el que necesito para vivir</p>
-    <div class="u"><input id="inv" type="text" inputmode="decimal" placeholder="100.000" autocomplete="off" aria-label="Dinero que podría invertir, en euros"><span>€</span></div>
+    <p class="q">Todo el dinero que tengo invertido, más el que tengo preparado para invertir. La suma de todo.</p>
+    <div class="u"><input id="inv" type="text" inputmode="decimal" placeholder="100.000" autocomplete="off" aria-label="Dinero total invertido o preparado para invertir, en euros"><span>€</span></div>
+    <p class="small">Suma tus fondos, acciones, cripto y el efectivo que ya has decidido invertir. Deja fuera el dinero que necesitas para vivir.</p>
   </div>
 
   <div class="step">
@@ -147,7 +148,7 @@ details.how .tip p{margin:0 0 8px}
 
   <div class="step">
     <div class="n">Paso 3</div>
-    <p class="q">Peso de ese límite sobre lo que invierto</p>
+    <p class="q">Peso de ese límite sobre el total del paso 1</p>
     <div class="res dim" id="peso">—</div>
   </div>
 
@@ -277,18 +278,19 @@ function render(){
     '<div class="card"><div class="k">Mi límite</div><div class="big">'+pct(c.p,1)+'</div>'
     +'<p class="sub">de lo que invierto es lo máximo que acepto perder.</p>'
     +'<div class="foot">Suelo · Etapa 1 de 8 · Edición 1 · Konvexidad</div></div>'
-    +'<p class="hint" style="margin-top:8px">Esta tarjeta solo muestra el porcentaje, por eso puedes compartirla.</p>'
-    +'<p class="line">'+esc(line)+'</p>'+pending
+    +'<p class="hint" style="margin-top:8px">Puedes compartir esta tarjeta. Solo muestra un porcentaje, nunca tus importes ni tu total.</p>'
+    +'<p class="line">'+esc("Mi límite es un "+pcts(c.p)+" de lo que invierto.")+'</p>'+pending
     +'<div class="tools"><button id="pdf" class="ghost" type="button">Descargar mi ficha en PDF</button>'
     +'<button id="copy" class="ghost" type="button">Copiar para compartir</button><span id="cok" class="hint" style="margin:0"></span></div>'
-    +'<p class="hint">El PDF incluye tus importes: es tu copia privada. Si no se abre, usa «Imprimir» en el menú de tu navegador y elige «Guardar como PDF».</p>'
+    +'<p class="hint"><b>Copiar para compartir</b> copia solo esto: «'+esc(share)+'» Sin cifras en euros.</p>'
+    +'<p class="hint">El PDF sí incluye tus importes: es tu copia privada, no la compartas. Si no se abre, usa «Imprimir» en el menú de tu navegador y elige «Guardar como PDF».</p>'
     +'<p class="note" style="margin-top:18px">Siguiente: etapa 2, Caída.</p>';
   var yn=S.yn==="si"?"Sí":(S.yn==="no"?"No":"—");
   $("sheet").innerHTML=
     '<div class="brand">Konvexidad · Suelo · Edición 1</div><h1>Límite</h1><p class="date">Etapa 1 de 8 · '+esc(today())+'</p>'
     +'<p class="what">Fija la pérdida máxima que aceptas, decidida antes de que la decida el mercado.</p>'
     +'<table class="p"><thead><tr><th>Paso</th><th>Mi dato</th></tr></thead><tbody>'
-    +'<tr><td>1. Dinero que podría invertir hoy, sin tocar el que necesito para vivir</td><td>'+eur(c.inv)+'</td></tr>'
+    +'<tr><td>1. Dinero total invertido o preparado para invertir</td><td>'+eur(c.inv)+'</td></tr>'
     +'<tr><td>2. Pérdida máxima que no me cambiaría la vida</td><td>'+eur(c.e)+' · '+pcts(c.p)+'</td></tr>'
     +'<tr><td>3. Peso de ese límite: (paso 2 ÷ paso 1) × 100</td><td>'+pcts(c.p)+'</td></tr>'
     +'<tr><td>4. Prueba: si perdiera ese importe en una semana, ¿duermo y no vendo?</td><td>'+yn+'</td></tr></tbody></table>'
